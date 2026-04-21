@@ -1,0 +1,27 @@
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Ruby / Rails
+waiver-api/.bundle/
+waiver-api/log/
+waiver-api/tmp/
+waiver-api/storage/
+waiver-api/public/system/
+waiver-api/vendor/bundle/
+waiver-api/*.key
+waiver-api/config/master.key
+waiver-api/config/credentials.yml.enc
+
+# Node / Frontend
+waiver-frontend/node_modules/
+waiver-frontend/dist/
+waiver-frontend/.vite/
+
+# Docker
+.docker/
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,33 @@
+services:
+  waiver-db:
+    ports:
+      - "5432:5432"
+
+  waiver-api:
+    build:
+      target: development
+    environment:
+      RAILS_ENV: development
+      DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@waiver-db:5432/${POSTGRES_DB}_dev
+      MAILER_FROM: ${MAILER_FROM:-waivers@localhost}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-password}
+      FRONTEND_ORIGIN: ${FRONTEND_ORIGIN:-http://localhost:5173}
+      APP_BASE_URL: ${APP_BASE_URL:-http://localhost:5173}
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./waiver-api:/app
+      - bundle_cache:/usr/local/bundle
+    command: >
+      bash -c "rm -f tmp/pids/server.pid &&
+               bundle exec rails db:prepare &&
+               bundle exec rails s -b 0.0.0.0"
+
+  # Don't run the tunnel in dev
+  cloudflare-tunnel:
+    profiles:
+      - production
+
+volumes:
+  bundle_cache:

@@ -1,0 +1,22 @@
+<div class="header">
+  <h1>Simply Waiver</h1>
+  <div class="subtitle">Your signed waiver is attached to this email.</div>
+</div>
+
+<p>Hello <%= @waiver.is_minor? ? @waiver.guardian_first_name : @waiver.first_name %>,</p>
+
+<% if @waiver.is_minor? %>
+  <p>A waiver has been signed on behalf of <strong><%= @waiver.first_name %> <%= @waiver.last_name %></strong> on <strong><%= @waiver.signed_date.strftime("%B %d, %Y") %></strong>. A copy of the signed waiver is attached as a PDF.</p>
+<% else %>
+  <p>Thank you for signing your waiver on <strong><%= @waiver.signed_date.strftime("%B %d, %Y") %></strong>. A copy is attached as a PDF.</p>
+<% end %>
+
+<p>You can also view your waiver online using the link below. This link is valid for <strong>7 days</strong>.</p>
+
+<a href="<%= @view_url %>" class="btn">View Your Waiver</a>
+
+<p class="note">After 7 days, visiting the link will allow you to enter your email address to receive a fresh copy.</p>
+
+<p style="margin-top: 24px; font-size: 13px; color: #666;">
+  If you did not sign this waiver, please disregard this email.
+</p>

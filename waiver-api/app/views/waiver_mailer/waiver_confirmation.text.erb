@@ -1,0 +1,20 @@
+SIMPLY WAIVER
+=============
+
+Hello <%= @waiver.is_minor? ? @waiver.guardian_first_name : @waiver.first_name %>,
+
+<% if @waiver.is_minor? %>
+A waiver has been signed on behalf of <%= @waiver.first_name %> <%= @waiver.last_name %> on <%= @waiver.signed_date.strftime("%B %d, %Y") %>.
+<% else %>
+Thank you for signing your waiver on <%= @waiver.signed_date.strftime("%B %d, %Y") %>.
+<% end %>
+
+A copy of your signed waiver is attached as a PDF.
+
+VIEW YOUR WAIVER ONLINE (valid for 7 days):
+<%= @view_url %>
+
+After 7 days, visit the link to re-enter your email and receive a fresh copy.
+
+---
+If you did not sign this waiver, please disregard this email.
